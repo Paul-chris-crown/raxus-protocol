@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1e6b3a;
+  --color-accent: #2ecc71;
+  --color-bg: #f5f9f6;
+  --color-bg-card: #ffffff;
+  --color-bg-muted: #e8f0ea;
+  --color-bg-section: #edf3ee;
+  --color-text-primary: #0a0f0d;
+  --color-text-secondary: #4f6358;
+  --color-border: rgba(10, 15, 13, 0.12);
+  --color-primary-muted: rgba(30, 107, 58, 0.1);
+  --color-accent-muted: rgba(46, 204, 113, 0.14);
+  --color-accent-soft: rgba(46, 204, 113, 0.08);
+  --color-particle: #1e6b3a;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 20px rgba(10, 15, 13, 0.06);
+  --shadow-glow: 0 8px 28px rgba(30, 107, 58, 0.14);
+  --transition-default: all 0.3s ease;
+  --gradient-vision-start: #f5f9f6;
+  --gradient-vision-mid: #dceede;
+  --gradient-vision-end: #1e6b3a;
+  --hero-gradient-from: rgba(245, 249, 246, 0.85);
+  --hero-gradient-to: #f5f9f6;
+}
+
+.dark {
+  --color-bg: #0a0f0d;
+  --color-bg-card: #111714;
+  --color-bg-muted: #0d1210;
+  --color-bg-section: #0d1210;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #8a9e90;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-primary-muted: rgba(30, 107, 58, 0.22);
+  --color-accent-muted: rgba(46, 204, 113, 0.12);
+  --color-accent-soft: rgba(46, 204, 113, 0.06);
+  --color-particle: #2ecc71;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 8px 32px rgba(46, 204, 113, 0.15);
+  --gradient-vision-start: #0a0f0d;
+  --gradient-vision-mid: #0d1a12;
+  --gradient-vision-end: #1e6b3a;
+  --hero-gradient-from: rgba(10, 15, 13, 0.35);
+  --hero-gradient-to: #0a0f0d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-bg-dark text-text-primary transition-colors duration-300;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .section-surface {
+    background-color: var(--color-bg-section);
+  }
+
+  .glass-nav {
+    @apply border-b border-border backdrop-blur-xl;
+    background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  }
+
+  .gradient-vision {
+    background: linear-gradient(
+      135deg,
+      var(--gradient-vision-start) 0%,
+      var(--gradient-vision-mid) 45%,
+      var(--gradient-vision-end) 100%
+    );
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-text-primary to-accent bg-clip-text text-transparent;
+  }
+
+  .icon-surface {
+    background-color: var(--color-primary-muted);
+  }
+
+  .bg-primary-muted {
+    background-color: var(--color-primary-muted);
+  }
+
+  .bg-accent-muted {
+    background-color: var(--color-accent-muted);
+  }
+
+  .bg-accent-soft {
+    background-color: var(--color-accent-soft);
+  }
+
+  .card-base {
+    @apply rounded-card border border-border bg-bg-card p-6 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .flip-card {
+    perspective: 1000px;
+  }
+
+  .flip-card-inner {
+    @apply relative h-full w-full transition-transform duration-700;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    @apply absolute inset-0 rounded-card border border-border bg-bg-card p-6;
+    box-shadow: var(--shadow-card);
+    backface-visibility: hidden;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+    background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg-card));
+  }
+
+  .roadmap-active {
+    @apply border border-accent;
+    background-color: var(--color-accent-soft);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer utilities {
+  .motion-safe-only {
+    @media (prefers-reduced-motion: reduce) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
